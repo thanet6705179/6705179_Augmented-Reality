@@ -1,35 +1,29 @@
-# Quantum Electron Orbital WebAR — MindAR
+# Quantum Electron Orbital WebAR - GitHub Pages root edition
 
-Static WebAR project for GitHub Pages. MindAR image tracking locks a Three.js electron probability cloud to a tracked image. No build step is required.
+Deployment URL: https://thanet6705179.github.io/6705179_Augmented-Reality/
 
-## Deploy to GitHub Pages
-1. Create a GitHub repository (for example `electron-orbital-webar`).
-2. Upload **the contents of this folder** to the repository root.
-3. GitHub → Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
-4. Open `https://YOUR-USERNAME.github.io/electron-orbital-webar/` on a phone and allow Camera.
-5. Open/print `target.html` on a second device or paper. The QR code is generated from the deployed site's current URL automatically, so no username needs to be hard-coded.
+## Upload
+Upload ALL files in this folder directly to the repository root (same level as index.html). Replace the old files.
 
-## AR flow
-Landing → Start Scan Target → targetFound → orbital is attached to MindAR target pose → choose 1s–4f / probability or phase → run energy transition.
+Required root files:
+- index.html
+- style.css
+- ar-app.js
+- orbitals.js
+- app.js
+- target.html
+- orbital-target.svg
 
-## Physics
-Hydrogen orbitals use ψ_nlm = R_nl Y_lm and point sampling proportional to |ψ|². Allowed quantum numbers obey n≥1, 0≤l≤n−1, −l≤m≤l. Energy is E_n = −13.6/n² eV. Radial nodes = n−l−1; angular nodes = l; total nodes = n−1.
+## Important
+This build deliberately uses root-relative project files (`./style.css`, `./ar-app.js`, `./orbitals.js`) to match the current GitHub repository layout.
 
-Transition panel computes ΔE = E_f−E_i and λ = hc/|ΔE| using hc = 1239.841984 eV·nm. The automatic post-transition display selects the `ns` representative of the final principal level; it does **not** claim every arbitrary orbital-to-orbital transition is dipole-allowed. Selection rules would require specifying initial/final l,m and polarization.
+MindAR's compiled example target is loaded over HTTPS from the pinned MindAR 1.2.5 CDN. The matching image shown by target.html is the official example target from the same pinned release. This avoids falsely pairing orbital-target.svg with a .mind database that was not compiled from it.
 
-## Image target
-This ready-to-run package intentionally uses MindAR's official example target and its matching compiled `.mind` asset from the MindAR CDN, so the repository can be deployed immediately without compiling a binary target locally. `target.html` shows exactly the matching image.
+## Test
+1. Open the deployment URL.
+2. Open target.html on another screen.
+3. Tap Start Scan Target and allow Camera.
+4. Aim at the target image.
+5. Verify target lock, then change orbitals and transitions.
 
-To replace it with your own branded target: compile the image using the MindAR target compiler, save the resulting `.mind` in the project, and change `imageTargetSrc` plus the image in `target.html` together.
-
-## Requirements
-- HTTPS (GitHub Pages provides it)
-- Android Chrome or iOS Safari with camera permission
-- Internet access for A-Frame, MindAR, target asset, and QR library CDN dependencies
-
-## Files
-- `index.html` — landing + AR scene
-- `target.html` — printable target + dynamic GitHub Pages QR
-- `js/ar-app.js` — MindAR events, cloud rendering, transition UI
-- `js/orbitals.js` — hydrogen wavefunction / sampling
-- `css/style.css` — mobile UI
+If you later want a custom Quantum Orbital target card, compile that exact artwork with the MindAR compiler and replace both the displayed target image and imageTargetSrc together.
